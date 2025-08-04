@@ -147,6 +147,11 @@ node index.js copy -s example.com -t example.org -d
 node index.js copy -s example.com -t "example.org,example.net,example.io"
 ```
 
+### Skip problematic features (for Free/Pro plans)
+```bash
+node index.js copy -s example.com -t example.org -f "dns,zoneSettings,pageRules,accessRules"
+```
+
 ## Important Notes
 
 1. **Custom SSL Certificates**: Private keys cannot be exported for security reasons. You'll need to manually upload custom certificates to target domains.
@@ -161,17 +166,40 @@ node index.js copy -s example.com -t "example.org,example.net,example.io"
 
 ## Troubleshooting
 
-### "Zone not found" error
+### Common Issues and Solutions
+
+#### WAF Settings (403 Forbidden)
+- **Cause**: WAF features require Pro plan or higher
+- **Solution**: Upgrade to Pro/Business/Enterprise plan or exclude WAF: `-f dns,pageRules,accessRules`
+- **API Permissions**: Ensure token has `Zone:Firewall Services:Edit`
+
+#### SSL/TLS Settings (400 Bad Request)  
+- **Cause**: SSL settings may conflict with current certificate configuration
+- **Solution**: Check target domain has proper SSL certificate installed first
+- **Note**: Some SSL modes require specific certificate types
+
+#### "Zone not found" error
 - Ensure the domain is added to your Cloudflare account
 - Check that your API token has access to the zone
+- Verify domain spelling and that it's active in Cloudflare
 
-### "Permission denied" errors
-- Verify your API token has all required permissions
-- Some features require specific plan levels
+#### Rate Limiting
+- The tool handles pagination automatically
+- For large zones, the process may take several minutes
+- If you hit rate limits, wait a few minutes and retry
 
-### Features not copying
-- Check if the feature is available on your Cloudflare plan
-- Some settings may be read-only or require manual configuration
+#### Plan-Specific Features
+| Feature | Required Plan | Notes |
+|---------|---------------|-------|
+| WAF Rules | Pro+ | Web Application Firewall |
+| Load Balancers | Business+ | Load balancing configuration |
+| Advanced Rules | Pro+ | Transform, Origin, Redirect rules |
+| Custom Certificates | Pro+ | Upload custom SSL certificates |
+
+#### Partial Success
+- The tool is designed to continue even if some features fail
+- Check the output for warnings about skipped features
+- You can copy specific features only: `-f dns,pageRules,accessRules`
 
 ## License
 
