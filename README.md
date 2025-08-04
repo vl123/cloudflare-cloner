@@ -191,11 +191,13 @@ node index.js copy -s example.com -t example.org --duplicate-handling force
    - `update`: Update existing settings with new values from source
    - `force`: Create duplicates anyway (may cause conflicts)
 
+**Note**: Zone Settings always overwrite existing values because they are singular configurations (e.g., one SSL mode, one cache level). This is the expected behavior when copying domain configurations.
+
 ### Duplicate Detection Status
 | Feature | Duplicate Detection | Notes |
 |---------|-------------------|-------|
 | DNS Records | ✅ **Full** | Detects existing records, handles updates/skips |
-| Zone Settings | ⚠️ **Overwrites** | Always updates existing values |
+| Zone Settings | ✅ **Overwrites** | Always updates existing values (correct behavior) |
 | Page Rules | ✅ **Full** | Detects existing rules, handles updates/skips |
 | Firewall Rules | ✅ **Full** | Detects existing rules, skips duplicates |
 | Access Rules | ✅ **API-level** | Cloudflare API prevents duplicates |
