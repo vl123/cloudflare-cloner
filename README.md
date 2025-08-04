@@ -1,0 +1,178 @@
+# Cloudflare Domain Copier
+
+A comprehensive Node.js tool to copy all settings from one Cloudflare domain to another (or multiple domains). This tool supports copying DNS records, security settings, WAF rules, workers routes, page rules, and much more.
+
+## Features
+
+- **DNS Records**: Copy all DNS records with automatic domain name adjustments
+- **Zone Settings**: Copy general zone settings (SSL, minification, caching, etc.)
+- **Page Rules**: Copy URL-based rules for caching, redirects, etc.
+- **Firewall Rules**: Copy custom firewall rules and filters
+- **WAF Rules**: Copy Web Application Firewall rules and settings
+- **Workers Routes**: Copy Cloudflare Workers routes configuration
+- **SSL/TLS**: Copy SSL/TLS settings (note: custom certificates require manual upload)
+- **Access Rules**: Copy IP, ASN, and country-based access rules
+- **Advanced Rules**: Copy Origin, Transform, and Redirect rules
+- **Dry Run Mode**: Preview what would be copied without making any changes
+- **Selective Copying**: Choose specific features to copy
+
+## Installation
+
+1. Clone this repository:
+```bash
+git clone <repository-url>
+cd cloudflare-copy
+```
+
+2. Install dependencies:
+```bash
+npm install
+```
+
+3. Create a `.env` file based on the example:
+```bash
+cp example.env .env
+```
+
+4. Edit `.env` with your Cloudflare credentials and domains:
+```env
+# Cloudflare API credentials
+CLOUDFLARE_API_TOKEN=your_api_token_here
+# OR use email + key
+CLOUDFLARE_EMAIL=your_email@example.com
+CLOUDFLARE_API_KEY=your_api_key_here
+
+# Source domain to copy from
+SOURCE_DOMAIN=source-domain.com
+
+# Target domains to copy to (comma-separated)
+TARGET_DOMAINS=target1.com,target2.com
+
+# Dry run mode (true/false)
+DRY_RUN=false
+```
+
+## Getting Cloudflare API Credentials
+
+### Option 1: API Token (Recommended)
+1. Go to [Cloudflare Dashboard](https://dash.cloudflare.com/profile/api-tokens)
+2. Click "Create Token"
+3. Use the "Custom token" template
+4. Set permissions:
+   - Zone:Zone:Read
+   - Zone:Zone Settings:Edit
+   - Zone:DNS:Edit
+   - Zone:Firewall Services:Edit
+   - Zone:Workers Routes:Edit
+   - Zone:SSL and Certificates:Edit
+5. Include all zones or specific zones you want to copy
+
+### Option 2: Global API Key
+1. Go to [Cloudflare Dashboard](https://dash.cloudflare.com/profile/api-tokens)
+2. View your Global API Key
+3. Use with your email address
+
+## Usage
+
+### Copy all settings from one domain to another
+```bash
+npm start copy
+```
+
+### Run in dry mode (preview changes without applying them)
+```bash
+npm run dry-run
+# OR
+node index.js copy --dry-run
+```
+
+### Copy with command line options
+```bash
+node index.js copy -s source.com -t target1.com,target2.com -d
+```
+
+### Copy only specific features
+```bash
+node index.js copy -f dns,pageRules,waf
+```
+
+### Show available settings for a domain
+```bash
+node index.js show example.com
+```
+
+### List all available features
+```bash
+node index.js list-features
+```
+
+## Command Line Options
+
+### `copy` command
+- `-s, --source <domain>`: Source domain to copy from
+- `-t, --targets <domains>`: Target domains to copy to (comma-separated)
+- `-d, --dry-run`: Run in dry mode (show what would be copied)
+- `-f, --features <features>`: Specific features to copy (comma-separated)
+
+### Available Features
+- `dns` - DNS Records
+- `zoneSettings` - Zone Settings
+- `pageRules` - Page Rules
+- `firewallRules` - Firewall Rules
+- `waf` - WAF Rules
+- `workersRoutes` - Workers Routes
+- `ssl` - SSL/TLS Settings
+- `accessRules` - Access Rules
+- `advancedRules` - Advanced Rules (Origin, Transform, Redirect)
+
+## Examples
+
+### Copy everything from one domain to another
+```bash
+node index.js copy -s example.com -t example.org
+```
+
+### Copy only DNS and Page Rules
+```bash
+node index.js copy -s example.com -t example.org -f dns,pageRules
+```
+
+### Preview what would be copied (dry run)
+```bash
+node index.js copy -s example.com -t example.org -d
+```
+
+### Copy to multiple domains
+```bash
+node index.js copy -s example.com -t "example.org,example.net,example.io"
+```
+
+## Important Notes
+
+1. **Custom SSL Certificates**: Private keys cannot be exported for security reasons. You'll need to manually upload custom certificates to target domains.
+
+2. **Workers Scripts**: This tool copies Workers routes but not the actual Workers scripts. Deploy Workers scripts separately.
+
+3. **Rate Limits**: Be aware of Cloudflare API rate limits. The tool handles pagination but may hit rate limits for large zones.
+
+4. **Domain Verification**: Ensure target domains are already added to your Cloudflare account before copying.
+
+5. **Plan Limitations**: Some features may require specific Cloudflare plans. The tool will skip features not available on your plan.
+
+## Troubleshooting
+
+### "Zone not found" error
+- Ensure the domain is added to your Cloudflare account
+- Check that your API token has access to the zone
+
+### "Permission denied" errors
+- Verify your API token has all required permissions
+- Some features require specific plan levels
+
+### Features not copying
+- Check if the feature is available on your Cloudflare plan
+- Some settings may be read-only or require manual configuration
+
+## License
+
+MIT
