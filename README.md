@@ -196,10 +196,11 @@ node index.js copy -s example.com -t example.org --duplicate-handling force
 |---------|-------------------|-------|
 | DNS Records | ✅ **Full** | Detects existing records, handles updates/skips |
 | Zone Settings | ⚠️ **Overwrites** | Always updates existing values |
-| Page Rules | ❌ **None** | May create duplicates |
-| Firewall Rules | ❌ **None** | May create duplicates |
+| Page Rules | ✅ **Full** | Detects existing rules, handles updates/skips |
+| Firewall Rules | ✅ **Full** | Detects existing rules, skips duplicates |
 | Access Rules | ✅ **API-level** | Cloudflare API prevents duplicates |
-| Workers Routes | ❌ **None** | May create duplicates |
+| Workers Routes | ✅ **Full** | Detects existing routes, handles updates/skips |
+| WAF Rules | ⚠️ **Overwrites** | Updates existing rule modes |
 | Advanced Rules | ⚠️ **Replaces** | Overwrites entire rulesets |
 
 ## Troubleshooting
