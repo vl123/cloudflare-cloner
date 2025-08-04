@@ -23,6 +23,7 @@ async function main() {
     .option('-d, --dry-run', 'Run in dry mode (show what would be copied without making changes)')
     .option('-f, --features <features>', 'Specific features to copy (comma-separated)', null)
     .option('--include-account-rules', 'Include account-level access rules (apply to all websites in account)')
+    .option('--duplicate-handling <strategy>', 'How to handle existing settings: skip, update, force', 'skip')
     .action(async (options) => {
       try {
         // Override config with command line options if provided
@@ -50,6 +51,7 @@ async function main() {
         // Build options object
         const copyOptions = {
           includeAccountRules: options.includeAccountRules || false,
+          duplicateHandling: options.duplicateHandling || 'skip',
         };
 
         console.log(chalk.bold.cyan('\n🚀 Cloudflare Domain Copier\n'));
@@ -61,6 +63,7 @@ async function main() {
         console.log(chalk.gray('Source domain: ') + chalk.white(config.sourceDomain));
         console.log(chalk.gray('Target domains: ') + chalk.white(config.targetDomains.join(', ')));
         console.log(chalk.gray('Features: ') + chalk.white(selectedFeatures ? selectedFeatures.join(', ') : 'all'));
+        console.log(chalk.gray('Duplicate handling: ') + chalk.white(copyOptions.duplicateHandling));
         if (copyOptions.includeAccountRules) {
           console.log(chalk.gray('Include account rules: ') + chalk.white('yes'));
         }

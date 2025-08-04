@@ -115,6 +115,7 @@ node index.js list-features
 - `-d, --dry-run`: Run in dry mode (show what would be copied)
 - `-f, --features <features>`: Specific features to copy (comma-separated)
 - `--include-account-rules`: Include account-level access rules (apply to all websites in account)
+- `--duplicate-handling <strategy>`: How to handle existing settings: `skip`, `update`, `force` (default: `skip`)
 
 ### Available Features
 - `dns` - DNS Records
@@ -159,6 +160,18 @@ node index.js copy -s example.com -t example.org -f "dns,zoneSettings,pageRules,
 node index.js copy -s example.com -t example.org --include-account-rules
 ```
 
+### Handle existing settings/duplicates
+```bash
+# Skip duplicates (default)
+node index.js copy -s example.com -t example.org --duplicate-handling skip
+
+# Update existing settings with new values
+node index.js copy -s example.com -t example.org --duplicate-handling update
+
+# Force create duplicates anyway
+node index.js copy -s example.com -t example.org --duplicate-handling force
+```
+
 ## Important Notes
 
 1. **Custom SSL Certificates**: Private keys cannot be exported for security reasons. You'll need to manually upload custom certificates to target domains.
@@ -172,6 +185,22 @@ node index.js copy -s example.com -t example.org --include-account-rules
 5. **Plan Limitations**: Some features may require specific Cloudflare plans. The tool will skip features not available on your plan.
 
 6. **Access Rules**: By default, only zone-specific access rules are copied. Account-level rules (that apply to "All websites in account") are skipped since they would already be active on the target domain. Use `--include-account-rules` to copy them anyway.
+
+7. **Duplicate Handling**: The tool can detect existing settings in target domains and handle them intelligently:
+   - `skip` (default): Skip identical settings, warn about conflicts
+   - `update`: Update existing settings with new values from source
+   - `force`: Create duplicates anyway (may cause conflicts)
+
+### Duplicate Detection Status
+| Feature | Duplicate Detection | Notes |
+|---------|-------------------|-------|
+| DNS Records | ✅ **Full** | Detects existing records, handles updates/skips |
+| Zone Settings | ⚠️ **Overwrites** | Always updates existing values |
+| Page Rules | ❌ **None** | May create duplicates |
+| Firewall Rules | ❌ **None** | May create duplicates |
+| Access Rules | ✅ **API-level** | Cloudflare API prevents duplicates |
+| Workers Routes | ❌ **None** | May create duplicates |
+| Advanced Rules | ⚠️ **Replaces** | Overwrites entire rulesets |
 
 ## Troubleshooting
 
