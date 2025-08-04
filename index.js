@@ -11,13 +11,13 @@ const logger = new Logger();
 
 async function main() {
   program
-    .name('cloudflare-domain-copier')
-    .description('Copy all settings from one Cloudflare domain to another')
+    .name('cloudflare-cloner')
+    .description('Clone all settings from one Cloudflare domain to another')
     .version('1.0.0');
 
   program
   .command('copy')
-  .description('Copy settings from source domain to target domains')
+  .description('Clone settings from source domain to target domains')
   .option('-s, --source <domain>', 'Source domain to copy from')
   .option('-t, --targets <domains>', 'Target domains to copy to (comma-separated)')
   .option('-d, --dry-run', 'Run in dry mode (show what would be copied without making changes)')
@@ -56,7 +56,7 @@ async function main() {
           skipDomainSpecific: options.skipDomainSpecific || false,
         };
 
-        console.log(chalk.bold.cyan('\n🚀 Cloudflare Domain Copier\n'));
+        console.log(chalk.bold.cyan('\n🚀 Cloudflare Cloner\n'));
         
         if (config.dryRun) {
           console.log(chalk.yellow('🔍 Running in DRY RUN mode - no changes will be made\n'));

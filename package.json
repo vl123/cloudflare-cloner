@@ -1,14 +1,14 @@
 {
-  "name": "cloudflare-domain-copier",
+  "name": "cloudflare-cloner",
   "version": "1.0.0",
-  "description": "Copy all settings from one Cloudflare domain to another",
+  "description": "Clone all settings from one Cloudflare domain to another",
   "main": "index.js",
   "type": "module",
   "scripts": {
     "start": "node index.js",
     "dry-run": "node index.js copy --dry-run"
   },
-  "keywords": ["cloudflare", "domain", "copy", "settings"],
+  "keywords": ["cloudflare", "domain", "clone", "copy", "settings"],
   "author": "",
   "license": "MIT",
   "dependencies": {

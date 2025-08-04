@@ -1,20 +1,20 @@
-# Cloudflare Domain Copier
+# Cloudflare Cloner
 
-A comprehensive Node.js tool to copy all settings from one Cloudflare domain to another (or multiple domains). This tool supports copying DNS records, security settings, WAF rules, workers routes, page rules, and much more.
+A comprehensive Node.js tool to clone all settings from one Cloudflare domain to another (or multiple domains). This tool supports cloning DNS records, security settings, WAF rules, workers routes, page rules, and much more.
 
 ## Features
 
-- **DNS Records**: Copy all DNS records with automatic domain name adjustments
-- **Zone Settings**: Copy general zone settings (SSL, minification, caching, etc.)
-- **Page Rules**: Copy URL-based rules for caching, redirects, etc.
-- **Firewall Rules**: Copy custom firewall rules and filters
-- **WAF Rules**: Copy Web Application Firewall rules and settings
-- **Workers Routes**: Copy Cloudflare Workers routes configuration
-- **SSL/TLS**: Copy SSL/TLS settings (note: custom certificates require manual upload)
-- **Access Rules**: Copy IP, ASN, and country-based access rules
-- **Advanced Rules**: Copy Origin, Transform, and Redirect rules
-- **Dry Run Mode**: Preview what would be copied without making any changes
-- **Selective Copying**: Choose specific features to copy
+- **DNS Records**: Clone all DNS records with automatic domain name adjustments
+- **Zone Settings**: Clone general zone settings (SSL, minification, caching, etc.)
+- **Page Rules**: Clone URL-based rules for caching, redirects, etc.
+- **Firewall Rules**: Clone custom firewall rules and filters
+- **WAF Rules**: Clone Web Application Firewall rules and settings
+- **Workers Routes**: Clone Cloudflare Workers routes configuration
+- **SSL/TLS**: Clone SSL/TLS settings (note: custom certificates require manual upload)
+- **Access Rules**: Clone IP, ASN, and country-based access rules
+- **Advanced Rules**: Clone Origin, Transform, and Redirect rules
+- **Dry Run Mode**: Preview what would be cloned without making any changes
+- **Selective Cloning**: Choose specific features to clone
 - **Detailed Error Messages**: Shows both user-friendly messages and detailed Cloudflare API errors
 
 ## Installation
@@ -75,7 +75,7 @@ DRY_RUN=false
 
 ## Usage
 
-### Copy all settings from one domain to another
+### Clone all settings from one domain to another
 ```bash
 npm start copy
 ```
@@ -87,12 +87,12 @@ npm run dry-run
 node index.js copy --dry-run
 ```
 
-### Copy with command line options
+### Clone with command line options
 ```bash
 node index.js copy -s source.com -t target1.com,target2.com -d
 ```
 
-### Copy only specific features
+### Clone only specific features
 ```bash
 node index.js copy -f dns,pageRules,waf
 ```
