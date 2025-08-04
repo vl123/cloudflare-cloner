@@ -16,14 +16,15 @@ async function main() {
     .version('1.0.0');
 
   program
-    .command('copy')
-    .description('Copy settings from source domain to target domains')
-    .option('-s, --source <domain>', 'Source domain to copy from')
-    .option('-t, --targets <domains>', 'Target domains to copy to (comma-separated)')
-    .option('-d, --dry-run', 'Run in dry mode (show what would be copied without making changes)')
-    .option('-f, --features <features>', 'Specific features to copy (comma-separated)', null)
-    .option('--include-account-rules', 'Include account-level access rules (apply to all websites in account)')
-    .option('--duplicate-handling <strategy>', 'How to handle existing settings: skip, update, force', 'skip')
+  .command('copy')
+  .description('Copy settings from source domain to target domains')
+  .option('-s, --source <domain>', 'Source domain to copy from')
+  .option('-t, --targets <domains>', 'Target domains to copy to (comma-separated)')
+  .option('-d, --dry-run', 'Run in dry mode (show what would be copied without making changes)')
+  .option('-f, --features <features>', 'Specific features to copy (comma-separated)', null)
+  .option('--include-account-rules', 'Include account-level access rules (apply to all websites in account)')
+  .option('--duplicate-handling <strategy>', 'How to handle existing settings: skip, update, force', 'skip')
+  .option('--skip-domain-specific', 'Skip domain-specific DNS records (DKIM, DMARC, verification records)')
     .action(async (options) => {
       try {
         // Override config with command line options if provided
@@ -52,6 +53,7 @@ async function main() {
         const copyOptions = {
           includeAccountRules: options.includeAccountRules || false,
           duplicateHandling: options.duplicateHandling || 'skip',
+          skipDomainSpecific: options.skipDomainSpecific || false,
         };
 
         console.log(chalk.bold.cyan('\n🚀 Cloudflare Domain Copier\n'));
@@ -66,6 +68,9 @@ async function main() {
         console.log(chalk.gray('Duplicate handling: ') + chalk.white(copyOptions.duplicateHandling));
         if (copyOptions.includeAccountRules) {
           console.log(chalk.gray('Include account rules: ') + chalk.white('yes'));
+        }
+        if (copyOptions.skipDomainSpecific) {
+          console.log(chalk.gray('Skip domain-specific DNS: ') + chalk.white('yes'));
         }
         console.log();
 

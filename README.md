@@ -97,6 +97,11 @@ node index.js copy -s source.com -t target1.com,target2.com -d
 node index.js copy -f dns,pageRules,waf
 ```
 
+### Skip domain-specific DNS records
+```bash
+node index.js copy --skip-domain-specific
+```
+
 ### Show available settings for a domain
 ```bash
 node index.js show example.com
@@ -116,6 +121,7 @@ node index.js list-features
 - `-f, --features <features>`: Specific features to copy (comma-separated)
 - `--include-account-rules`: Include account-level access rules (apply to all websites in account)
 - `--duplicate-handling <strategy>`: How to handle existing settings: `skip`, `update`, `force` (default: `skip`)
+- `--skip-domain-specific`: Skip domain-specific DNS records (DKIM, DMARC, verification records)
 
 ### Available Features
 - `dns` - DNS Records
@@ -260,6 +266,7 @@ The tool provides both user-friendly error messages and detailed Cloudflare API 
   - **Single Records Protected**: A, AAAA, CNAME records prevent conflicts when names match
 - **Content-Based Matching**: For multi-record types, only considers exact content + name matches as duplicates
 - **All Properties Checked**: Compares TTL, priority, proxied status for complete duplicate detection
+- **Domain-Specific Filtering**: Optional `--skip-domain-specific` flag excludes DKIM, DMARC, and verification records
 
 #### Firewall Rules Support
 - **Smart API Detection**: Automatically detects if zone uses legacy Firewall Rules or modern Custom Rules
