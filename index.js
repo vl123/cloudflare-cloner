@@ -16,12 +16,12 @@ async function main() {
     .version('1.0.0');
 
   program
-  .command('copy')
+  .command('clone')
   .description('Clone settings from source domain to target domains')
-  .option('-s, --source <domain>', 'Source domain to copy from')
-  .option('-t, --targets <domains>', 'Target domains to copy to (comma-separated)')
-  .option('-d, --dry-run', 'Run in dry mode (show what would be copied without making changes)')
-  .option('-f, --features <features>', 'Specific features to copy (comma-separated)', null)
+  .option('-s, --source <domain>', 'Source domain to clone from')
+  .option('-t, --targets <domains>', 'Target domains to clone to (comma-separated)')
+  .option('-d, --dry-run', 'Run in dry mode (show what would be cloned without making changes)')
+  .option('-f, --features <features>', 'Specific features to clone (comma-separated)', null)
   .option('--include-account-rules', 'Include account-level access rules (apply to all websites in account)')
   .option('--duplicate-handling <strategy>', 'How to handle existing settings: skip, update, force', 'skip')
   .option('--skip-domain-specific', 'Skip domain-specific DNS records (DKIM, DMARC, verification records)')
@@ -74,7 +74,7 @@ async function main() {
         }
         console.log();
 
-        // Copy to each target domain
+        // Clone to each target domain
         for (const targetDomain of config.targetDomains) {
           await copier.copyDomain(config.sourceDomain, targetDomain, config.dryRun, selectedFeatures, copyOptions);
           console.log();
@@ -130,8 +130,8 @@ async function main() {
         console.log(chalk.gray(`  ${feature.description}\n`));
       });
 
-      console.log(chalk.gray('Use -f flag with comma-separated feature IDs to copy specific features'));
-      console.log(chalk.gray('Example: ') + chalk.white('cloudflare-copy copy -f dns,pageRules,waf'));
+              console.log(chalk.gray('Use -f flag with comma-separated feature IDs to clone specific features'));
+        console.log(chalk.gray('Example: ') + chalk.white('cloudflare-cloner clone -f dns,pageRules,waf'));
     });
 
   // Parse command line arguments

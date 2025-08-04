@@ -77,29 +77,29 @@ DRY_RUN=false
 
 ### Clone all settings from one domain to another
 ```bash
-npm start copy
+npm start clone
 ```
 
 ### Run in dry mode (preview changes without applying them)
 ```bash
 npm run dry-run
 # OR
-node index.js copy --dry-run
+node index.js clone --dry-run
 ```
 
 ### Clone with command line options
 ```bash
-node index.js copy -s source.com -t target1.com,target2.com -d
+node index.js clone -s source.com -t target1.com,target2.com -d
 ```
 
 ### Clone only specific features
 ```bash
-node index.js copy -f dns,pageRules,waf
+node index.js clone -f dns,pageRules,waf
 ```
 
 ### Skip domain-specific DNS records
 ```bash
-node index.js copy --skip-domain-specific
+node index.js clone --skip-domain-specific
 ```
 
 ### Show available settings for a domain
@@ -114,11 +114,11 @@ node index.js list-features
 
 ## Command Line Options
 
-### `copy` command
-- `-s, --source <domain>`: Source domain to copy from
-- `-t, --targets <domains>`: Target domains to copy to (comma-separated)
-- `-d, --dry-run`: Run in dry mode (show what would be copied)
-- `-f, --features <features>`: Specific features to copy (comma-separated)
+### `clone` command
+- `-s, --source <domain>`: Source domain to clone from
+- `-t, --targets <domains>`: Target domains to clone to (comma-separated)
+- `-d, --dry-run`: Run in dry mode (show what would be cloned)
+- `-f, --features <features>`: Specific features to clone (comma-separated)
 - `--include-account-rules`: Include account-level access rules (apply to all websites in account)
 - `--duplicate-handling <strategy>`: How to handle existing settings: `skip`, `update`, `force` (default: `skip`)
 - `--skip-domain-specific`: Skip domain-specific DNS records (DKIM, DMARC, verification records)
