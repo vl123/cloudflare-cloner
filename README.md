@@ -15,6 +15,7 @@ A comprehensive Node.js tool to copy all settings from one Cloudflare domain to 
 - **Advanced Rules**: Copy Origin, Transform, and Redirect rules
 - **Dry Run Mode**: Preview what would be copied without making any changes
 - **Selective Copying**: Choose specific features to copy
+- **Detailed Error Messages**: Shows both user-friendly messages and detailed Cloudflare API errors
 
 ## Installation
 
@@ -113,6 +114,7 @@ node index.js list-features
 - `-t, --targets <domains>`: Target domains to copy to (comma-separated)
 - `-d, --dry-run`: Run in dry mode (show what would be copied)
 - `-f, --features <features>`: Specific features to copy (comma-separated)
+- `--include-account-rules`: Include account-level access rules (apply to all websites in account)
 
 ### Available Features
 - `dns` - DNS Records
@@ -152,6 +154,11 @@ node index.js copy -s example.com -t "example.org,example.net,example.io"
 node index.js copy -s example.com -t example.org -f "dns,zoneSettings,pageRules,accessRules"
 ```
 
+### Include account-level access rules
+```bash
+node index.js copy -s example.com -t example.org --include-account-rules
+```
+
 ## Important Notes
 
 1. **Custom SSL Certificates**: Private keys cannot be exported for security reasons. You'll need to manually upload custom certificates to target domains.
@@ -164,18 +171,37 @@ node index.js copy -s example.com -t example.org -f "dns,zoneSettings,pageRules,
 
 5. **Plan Limitations**: Some features may require specific Cloudflare plans. The tool will skip features not available on your plan.
 
+6. **Access Rules**: By default, only zone-specific access rules are copied. Account-level rules (that apply to "All websites in account") are skipped since they would already be active on the target domain. Use `--include-account-rules` to copy them anyway.
+
 ## Troubleshooting
+
+### Understanding Error Messages
+
+The tool provides both user-friendly error messages and detailed Cloudflare API errors:
+
+```
+⚠ WAF settings skipped - insufficient permissions or plan not supported
+ℹ WAF features require Pro plan or higher and specific API permissions
+✗ API Error: WAF is deprecated for this zone, Managed Rulesets should be used instead (Code: 1040)
+✗ HTTP Status: 403
+```
+
+- **Yellow ⚠**: Warning with explanation
+- **Blue ℹ**: Additional context/information  
+- **Red ✗**: Detailed API error with error code and HTTP status
 
 ### Common Issues and Solutions
 
 #### WAF Settings (403 Forbidden)
-- **Cause**: WAF features require Pro plan or higher
+- **Cause**: WAF features require Pro plan or higher, or legacy WAF is deprecated
+- **Common Error**: `Code: 1040` - WAF is deprecated, use Managed Rulesets instead
 - **Solution**: Upgrade to Pro/Business/Enterprise plan or exclude WAF: `-f dns,pageRules,accessRules`
 - **API Permissions**: Ensure token has `Zone:Firewall Services:Edit`
 
 #### SSL/TLS Settings (400 Bad Request)  
-- **Cause**: SSL settings may conflict with current certificate configuration
-- **Solution**: Check target domain has proper SSL certificate installed first
+- **Cause**: SSL settings may conflict with current certificate configuration or plan limitations
+- **Common Error**: `Code: 1011` - Plan doesn't allow custom certificates
+- **Solution**: Check target domain has proper SSL certificate installed first or upgrade plan
 - **Note**: Some SSL modes require specific certificate types
 
 #### "Zone not found" error

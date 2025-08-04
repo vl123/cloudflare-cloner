@@ -42,8 +42,19 @@ async function example() {
       selectedFeatures
     );
 
-    // Example 3: Show available settings for a domain
-    console.log('\nExample 3: Showing available settings');
+    // Example 3: Copy access rules including account-level rules
+    console.log('\nExample 3: Copying access rules including account-level');
+    const optionsWithAccountRules = { includeAccountRules: true };
+    await copier.copyDomain(
+      config.sourceDomain, 
+      config.targetDomains[0], 
+      config.dryRun, 
+      ['accessRules'],
+      optionsWithAccountRules
+    );
+
+    // Example 4: Show available settings for a domain
+    console.log('\nExample 4: Showing available settings');
     await copier.showAvailableSettings(config.sourceDomain);
 
   } catch (error) {

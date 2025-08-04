@@ -22,6 +22,7 @@ async function main() {
     .option('-t, --targets <domains>', 'Target domains to copy to (comma-separated)')
     .option('-d, --dry-run', 'Run in dry mode (show what would be copied without making changes)')
     .option('-f, --features <features>', 'Specific features to copy (comma-separated)', null)
+    .option('--include-account-rules', 'Include account-level access rules (apply to all websites in account)')
     .action(async (options) => {
       try {
         // Override config with command line options if provided
@@ -46,6 +47,11 @@ async function main() {
           selectedFeatures = options.features.split(',').map(f => f.trim());
         }
 
+        // Build options object
+        const copyOptions = {
+          includeAccountRules: options.includeAccountRules || false,
+        };
+
         console.log(chalk.bold.cyan('\n🚀 Cloudflare Domain Copier\n'));
         
         if (config.dryRun) {
@@ -55,11 +61,14 @@ async function main() {
         console.log(chalk.gray('Source domain: ') + chalk.white(config.sourceDomain));
         console.log(chalk.gray('Target domains: ') + chalk.white(config.targetDomains.join(', ')));
         console.log(chalk.gray('Features: ') + chalk.white(selectedFeatures ? selectedFeatures.join(', ') : 'all'));
+        if (copyOptions.includeAccountRules) {
+          console.log(chalk.gray('Include account rules: ') + chalk.white('yes'));
+        }
         console.log();
 
         // Copy to each target domain
         for (const targetDomain of config.targetDomains) {
-          await copier.copyDomain(config.sourceDomain, targetDomain, config.dryRun, selectedFeatures);
+          await copier.copyDomain(config.sourceDomain, targetDomain, config.dryRun, selectedFeatures, copyOptions);
           console.log();
         }
 
