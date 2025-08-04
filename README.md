@@ -196,10 +196,10 @@ node index.js copy -s example.com -t example.org --duplicate-handling force
 ### Duplicate Detection Status
 | Feature | Duplicate Detection | Notes |
 |---------|-------------------|-------|
-| DNS Records | ✅ **Full** | Detects existing records, handles updates/skips |
+| DNS Records | ✅ **Full** | Smart duplicate detection: allows multiple NS/TXT/MX records |
 | Zone Settings | ✅ **Overwrites** | Always updates existing values (correct behavior) |
 | Page Rules | ✅ **Full** | Detects existing rules, handles updates/skips |
-| Firewall Rules | ✅ **Full** | Detects existing rules, skips duplicates |
+| Firewall Rules | ✅ **Full** | Auto-fallback to Custom Rules API for modern zones |
 | Access Rules | ✅ **API-level** | Cloudflare API prevents duplicates |
 | Workers Routes | ✅ **Full** | Detects existing routes, handles updates/skips |
 | WAF Rules | ⚠️ **Overwrites** | Updates existing rule modes |
@@ -253,6 +253,20 @@ The tool provides both user-friendly error messages and detailed Cloudflare API 
 | Load Balancers | Business+ | Load balancing configuration |
 | Advanced Rules | Pro+ | Transform, Origin, Redirect rules |
 | Custom Certificates | Pro+ | Upload custom SSL certificates |
+
+#### DNS Records Support
+- **Smart Duplicate Detection**: Understands DNS record behavior
+  - **Multiple Records Allowed**: NS, TXT, and MX records can have multiple entries with same name but different content
+  - **Single Records Protected**: A, AAAA, CNAME records prevent conflicts when names match
+- **Content-Based Matching**: For multi-record types, only considers exact content + name matches as duplicates
+- **All Properties Checked**: Compares TTL, priority, proxied status for complete duplicate detection
+
+#### Firewall Rules Support
+- **Smart API Detection**: Automatically detects if zone uses legacy Firewall Rules or modern Custom Rules
+- **Seamless Fallback**: Falls back to Custom Rules API when legacy API is unavailable
+- **Full Compatibility**: Works with both old and new Cloudflare zones
+- **IP Lists Warning**: Rules referencing IP lists (e.g., `$uptimerobot_ipv4`) will show warnings if lists don't exist on target zone
+- **Duplicate Handling**: Supports skip/update/force strategies for both API types
 
 #### Partial Success
 - The tool is designed to continue even if some features fail
